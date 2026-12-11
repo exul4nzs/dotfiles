@@ -8,16 +8,35 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 
 {
+  "git": {
+    "date_format": "locale",
+  },
+  "proxy": "",
+  "debugger": {
+    "timeout": 15000,
+    "log_dap_communications": true,
+  },
+  "auto_update": false,
+  "edit_predictions": {
+    "mode": "subtle",
+  },
+  "cli_default_open_behavior": "existing_window",
   "restore_on_startup": "launchpad",
   "buffer_font_family": "JetBrainsMonoNL Nerd Font Mono",
   "disable_ai": false,
-  "snippet_sort_order": "bottom",
+  "snippet_sort_order": "top",
   "relative_line_numbers": "wrapped",
   "icon_theme": "Warm Charmed Icons",
   "agent": {
+    "default_width": 300,
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+    },
+    "dock": "right",
     "default_model": {
+      "effort": "medium",
       "provider": "google",
-      "model": "gemini-2.5-flash",
+      "model": "gemini-3.6-flash",
       "enable_thinking": true,
     },
     "favorite_models": [],
@@ -37,7 +56,7 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "Aura Dark",
+    "dark": "Aura Dark (Soft Text)",
   },
 
   "which_key": {
@@ -85,7 +104,7 @@
   "current_line_highlight": "none",
   "show_whitespaces": "none",
   "tab_size": 2,
-  "show_completions_on_input": false,
+  "show_completions_on_input": true,
   "autosave": {
     "after_delay": {
       "milliseconds": 1000,
@@ -102,7 +121,7 @@
     "show_branch_name": false,
     "show_project_items": false,
     "show_onboarding_banner": false,
-    "show_user_menu": false,
+    "show_user_menu": true,
   },
   "tab_bar": {
     "show": false,
@@ -126,6 +145,7 @@
       "show": "never",
     },
   },
+  "auto_indent": "syntax_aware",
   "git_panel": {
     "dock": "right",
     "default_width": 300,
@@ -158,12 +178,43 @@
     "runnables": false,
   },
 
+  "languages": {
+    "Lean 4": {
+      "semantic_tokens": "combined",
+    },
+  },
+
+  "markdown_preview": {
+    "open_markdown_files_in_preview": true,
+    "limit_content_width": false,
+  },
   "lsp": {
     "clangd": {
       "binary": {
         "ignore_system_version": true,
         "path": "C:/msys64/ucrt64/bin/clangd.exe",
         "arguments": [],
+      },
+    },
+    "live-server": {
+      "initialization_options": {
+        "root": "./",
+      },
+    },
+    "lean4-lsp": {
+      "settings": {
+        "proxy": {
+          "enabled": true,
+          "auto_download": true,
+        },
+        "infoview": {
+          "enabled": true,
+          "auto_open": true,
+          "hover" : true
+        },
+
+        "abbreviations": true,
+        "declaration_status": true,
       },
     },
   },
