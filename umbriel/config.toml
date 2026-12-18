@@ -295,7 +295,8 @@ numlock_toggle = true
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
