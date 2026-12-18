@@ -8,11 +8,12 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
     source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source /usr/share/cachyos-zsh-config/cachyos-config.zsh
+# source /usr/share/cachyos-zsh-config/cachyos-config.zsh
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-source ~/.local/share/zinit/zinit.git/zinit.zsh/zinit.zsh
+source ~/.local/share/zinit/zinit.git/zinit.zsh
 autoload -Uz _zinit
 (( ${+_comps})) &&_comps[zinit]=_zinit
 
@@ -32,7 +33,7 @@ autoload bashcompinit && bashcompinit
 autoload -Uz compinit
 compinit
 source <(kubectl completion zsh)
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 complete -C '/usr/local/bin/aws_completer' aws
 
 # History
@@ -67,7 +68,6 @@ bindkey '^u' autosuggest-toggle
 bindkey '^L' vi-forward-word
 bindkey '^k' up-line-or-search
 bindkey '^j' down-line-or-search
-eval "$(starship init zsh)"
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
 export TERM=xterm-256color
 
@@ -253,10 +253,7 @@ export XDG_CONFIG_HOME="/home/exul4nzs/.config"
 eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
 
-source ~/.ghcup/env
-
-# Load zsh-vi-mode (add this right after p10k-instant-prompt)
-source ~/.zsh/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+# source ~/.ghcup/env
 
 # Cursor customization
 ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLINKING_BEAM
@@ -331,3 +328,15 @@ export NVM_DIR="$HOME/.config/nvm"
 
 export WINEPREFIX=$HOME/.wine-autocad
 
+
+
+# Load a few important annexes, without Turbo
+# (this is currently required for annexes)
+zinit light-mode for \
+    zdharma-continuum/zinit-annex-as-monitor \
+    zdharma-continuum/zinit-annex-bin-gem-node \
+    zdharma-continuum/zinit-annex-patch-dl \
+    zdharma-continuum/zinit-annex-rust
+
+### End of Zinit's installer chunk
+eval "$(starship init zsh)"
