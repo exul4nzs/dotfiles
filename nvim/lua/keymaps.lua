@@ -71,7 +71,7 @@ keymap("n", "<leader>tc", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 keymap("n", "<leader>to", "<cmd>tabonly<cr>", { desc = "Only Tabs" })
 keymap("n", "<leader>tm", "<cmd>tabmove<cr>", { desc = "Move Tab" })
 keymap("n", "<leader>tl", "<cmd>tabnext<cr>", { desc = "Next Tab" })
-keymap("n", "<lader>th", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
+keymap("n", "<leader>th", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 
 -- Split Window
 keymap("n", "<leader>sv", "<C-w>v", { desc = "Split Window Vertically" })
@@ -266,7 +266,7 @@ keymap(
   "<cmd>lua require('neotest').output_panel.toggle()<CR>",
   { desc = "Toggle Test Output Panel" }
 )
-keymap("n", "<leader>tl", "<cmd>lua require('neotest').run.run_last()<CR>", { desc = "Run Last Test" })
+keymap("n", "<leader>tt", "<cmd>lua require('neotest').run.run_last()<CR>", { desc = "Run Last Test" })
 keymap("n", "<leader>ts", "<cmd>lua require('neotest').summary.toggle()<CR>", { desc = "Toggle Test Summary" })
 
 -- Debug Tests
