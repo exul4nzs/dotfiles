@@ -1,7 +1,8 @@
 background =  #1e1e2e
 foreground = #ffffff
 
-cursor-color = #f94dff
+cursor-color = #b829ff
+cursor-text = #1e1e2e
 
 # black
 palette = 0=#0D1116
