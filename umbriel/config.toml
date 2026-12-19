@@ -260,6 +260,8 @@ numlock_toggle = true
 "Mod+H" = "window-focus-left"
 "Mod+J" = "workspace-next"
 "Mod+K" = "workspace-previous"
+"Mod+Shift+J" = "window-move-to-workspace-next"
+"Mod+Shift+K" = "window-move-to-workspace-previous"
 # "Mod+J" = "window-focus-down"
 # "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
@@ -270,10 +272,10 @@ numlock_toggle = true
 "Mod+Shift+Right" = "column-move-right"
 
 
-"Mod+Shift+h" = "column-move-left"
-"Mod+Shift+j" = "window-move-down"
-"Mod+Shift+k" = "window-move-up"
-"Mod+Shift+l" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
 
 # Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
@@ -296,7 +298,8 @@ numlock_toggle = true
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
 "Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+W" = "spawn noctalia msg plugin yngwe/wallpaperCarousel:service all toggle" 
+"Mod+Shift+W" = "spawn noctalia msg panel-toggle wallpaper"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
