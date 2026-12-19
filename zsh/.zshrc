@@ -12,8 +12,14 @@ source ~/.local/share/zinit/zinit.git/zinit.zsh
 autoload -Uz _zinit
 (( ${+_comps})) &&_comps[zinit]=_zinit
 
-zinit ice depth=1
+zvm_config() {
+  ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
+  ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+  ZVM_OPPEND_MODE_CURSOR=$ZVM_CURSOR_UNDERLINE
+}
 
+zinit ice depth=1
+zinit light jeffreytse/zsh-vi-mode
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
@@ -75,8 +81,8 @@ export LC_TIME=en_US.UTF-8
 alias ex=exit
 alias la=tree
 alias lg=lazygit
-alias cat=bat
-alias b=cat
+# alias cat=bat
+# alias b=cat
 alias e=eza
 alias ee=eza -all
 # alias vim=nvim
@@ -180,7 +186,7 @@ alias podname=''
 alias http="xh"
 
 # VI Mode!!!
-bindkey jj vi-cmd-mode
+bindkey '^[' vi-cmd-mode
 
 # Eza
 alias l="eza -l --icons --git -a"
@@ -267,6 +273,12 @@ zvm_after_init() {
     bindkey -a ys add-surround
     bindkey -M visual s add-surround
     bindkey -M viins '^R' fzf-history-widget
+    bindkey -M viins '^[[127;5u' backward-kill-word
+    bindkey -M viins '^H' backward-kill-word
+    bindkey -M viins '^W' backward-kill-word
+    source <(fzf --zsh)
+
+    bindkey '^ ' autosuggest-accept
 }
 webinit() {
     # Check if project name is provided
@@ -339,3 +351,6 @@ zinit light-mode for \
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+. "$HOME/.cargo/env"
+if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh; fi
+export PATH="/nix/var/nix/profiles/default/bin:$HOME/.nix-profile/bin:$PATH"
