@@ -7,8 +7,7 @@
 # HACK: How to setup the Ghostty terminal, is it just hype? READ PINNED MESSAGE
 # https://youtu.be/rCiq5CyFFhA
 
-# No way of reloading config via command yet, only via keymap cmd+shift+,
-# Created a script to do it so that its reloaded with my colorscheme selector
+# No way of reloading config via command yet, only via keymap cmd+shift+, Created a script to do it so that its reloaded with my colorscheme selector
 
 # Additional configuration files to read. This configuration can be repeated
 # to read multiple configuration files. Configuration files themselves can
@@ -76,7 +75,7 @@ custom-shader = shaders/sonic_boom_cursor.glsl
 # custom-shader = shaders/cursor_warp.glsl
 
 window-padding-x = 0
-window-padding-y = 40
+window-padding-y = 0
 font-family = "FiraCode Nerd Font"
 font-family-italic = JetBrains Mono
 font-family-bold-italic = JetBrains Mono
@@ -95,4 +94,5 @@ background-blur = true
 unfocused-split-opacity = 0.7
 theme = noctalia
 font-thicken = true
-adjust-cell-height = 10%
+window-padding-balance = true
+adjust-cell-height = 0
