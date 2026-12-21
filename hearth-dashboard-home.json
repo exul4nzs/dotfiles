@@ -1,0 +1,402 @@
+{
+  "hearth": {
+    "format": 3,
+    "kind": "dashboard",
+    "plugin": "3.12.0",
+    "createdAt": "2026-12-21T04:39:43.084Z"
+  },
+  "meta": {
+    "id": "hd-p3sin55etbjp9oli",
+    "name": "Home",
+    "category": "other",
+    "authorPublicKey": "702b75b0dc1cdb9c72842965e8efb5db078cef10865a36a8bf9ef688dae03bae",
+    "author": "drifting-trellis-zp37kd",
+    "signature": "337be79c0712f028aef096ced14ab55aed6b171e2868fe9169246a877065c838fdd0b887efd52ba87ae56c72f8dd36cc309ce6d0d8819b871ab18c0cf9b4d30b"
+  },
+  "capture": {
+    "platform": "desktop",
+    "performanceTier": "full",
+    "locale": "en"
+  },
+  "requires": {
+    "plugins": [
+      "daily-notes",
+      "templater-obsidian"
+    ],
+    "cardKinds": [
+      "clock",
+      "daily",
+      "embed",
+      "favorites",
+      "heatmap",
+      "links",
+      "pet",
+      "recent",
+      "schedule",
+      "stats",
+      "tasks",
+      "templater",
+      "weather"
+    ]
+  },
+  "payload": {
+    "dashboard": {
+      "id": "dash-mxwqgszq-9669",
+      "name": "Home",
+      "cards": [
+        {
+          "kind": "clock",
+          "title": "",
+          "w": 4,
+          "h": 2,
+          "x": 8,
+          "y": 0,
+          "id": "card-mxwqkrgy-0-681",
+          "fx": 0.6732348111658456,
+          "fw": 0.32676518883415434,
+          "fy": 0,
+          "fh": 413
+        },
+        {
+          "kind": "daily",
+          "title": "Today",
+          "w": 4,
+          "h": 5,
+          "x": 0,
+          "y": 0,
+          "id": "card-mxwqkrgy-1-6301",
+          "fx": 0,
+          "fw": 0.3275862068965517,
+          "fy": 0,
+          "fh": 413
+        },
+        {
+          "kind": "tasks",
+          "title": "Tasks",
+          "w": 4,
+          "h": 5,
+          "tasks": {
+            "matrix": {
+              "urgencyFrom": "deadline"
+            }
+          },
+          "x": 4,
+          "y": 0,
+          "id": "card-mxwqkrgy-2-9092",
+          "fx": 0.3366174055829228,
+          "fw": 0.32676518883415434,
+          "fy": 0,
+          "fh": 413
+        },
+        {
+          "kind": "schedule",
+          "title": "Calendar",
+          "w": 8,
+          "h": 6,
+          "schedule": {},
+          "x": 0,
+          "y": 5,
+          "id": "card-mxwqkrgy-3-1966",
+          "fx": 0,
+          "fw": 0.3275862068965517,
+          "fy": 429,
+          "fh": 350
+        },
+        {
+          "kind": "weather",
+          "title": "Weather",
+          "weather": {
+            "place": {
+              "name": "Davao City",
+              "region": "Davao Region, Philippines",
+              "lat": 7.07306,
+              "lon": 125.61278,
+              "timezone": "Asia/Manila"
+            }
+          },
+          "w": 4,
+          "h": 3,
+          "x": 8,
+          "y": 2,
+          "id": "card-mxwqkrgy-4-1126",
+          "fx": 0.3333333333333333,
+          "fw": 0.32676518883415434,
+          "fy": 429,
+          "fh": 350
+        },
+        {
+          "kind": "stats",
+          "title": "Vault",
+          "w": 4,
+          "h": 2,
+          "x": 8,
+          "y": 5,
+          "id": "card-mxwqkrgy-5-622",
+          "fx": 0.6732348111658456,
+          "fw": 0.32676518883415434,
+          "fy": 429,
+          "fh": 350
+        },
+        {
+          "kind": "links",
+          "title": "Quick actions",
+          "links": [
+            {
+              "id": "action-file-explorer:new-file",
+              "label": "New note",
+              "icon": "file-plus-2",
+              "target": "file-explorer:new-file",
+              "type": "command",
+              "scaleCol": 1,
+              "scaleRow": 1,
+              "spanW": 3,
+              "spanH": 1.5
+            },
+            {
+              "id": "action-switcher:open",
+              "label": "Quick switcher",
+              "icon": "file-search",
+              "target": "switcher:open",
+              "type": "command",
+              "scaleCol": 4,
+              "scaleRow": 1,
+              "spanW": 3,
+              "spanH": 1.5
+            },
+            {
+              "id": "action-global-search:open",
+              "label": "Search",
+              "icon": "search",
+              "target": "global-search:open",
+              "type": "command",
+              "scaleCol": 4,
+              "scaleRow": 2.5,
+              "spanW": 3,
+              "spanH": 1.5
+            },
+            {
+              "id": "action-command-palette:open",
+              "label": "Commands",
+              "icon": "terminal-square",
+              "target": "command-palette:open",
+              "type": "command",
+              "scaleCol": 1,
+              "scaleRow": 2.5,
+              "spanW": 3,
+              "spanH": 1.5
+            }
+          ],
+          "tileSizing": "scale",
+          "w": 8,
+          "h": 2,
+          "x": 0,
+          "y": 11,
+          "id": "card-mxwqkrgy-6-7415",
+          "fx": 0.7898193760262726,
+          "fw": 0.21018062397372742,
+          "fy": 801,
+          "fh": 179,
+          "tileAutoFlow": true
+        },
+        {
+          "kind": "templater",
+          "title": "New note",
+          "templater": {
+            "items": [
+              {
+                "id": "templater-0",
+                "label": "Yearly",
+                "icon": "file-plus-2",
+                "template": "06 Templates/Parents/Yearly.md",
+                "col": 1,
+                "row": 1,
+                "sizeW": 148,
+                "sizeH": 108
+              },
+              {
+                "id": "templater-1",
+                "label": "Weekly",
+                "icon": "file-plus-2",
+                "template": "06 Templates/Parents/Weekly.md",
+                "col": 10,
+                "row": 1,
+                "sizeW": 140,
+                "sizeH": 100
+              },
+              {
+                "id": "templater-2",
+                "label": "Quarterly",
+                "icon": "file-plus-2",
+                "template": "06 Templates/Parents/Quarterly.md",
+                "sizeW": 152,
+                "sizeH": 104,
+                "col": 4,
+                "row": 1
+              },
+              {
+                "id": "templater-3",
+                "label": "Monthly",
+                "icon": "file-plus-2",
+                "template": "06 Templates/Parents/Monthly.md",
+                "sizeW": 132,
+                "sizeH": 104,
+                "col": 7,
+                "row": 1
+              },
+              {
+                "id": "templater-4",
+                "label": "Daily",
+                "icon": "file-plus-2",
+                "template": "06 Templates/Parents/Daily.md",
+                "col": 13,
+                "row": 1,
+                "sizeW": 136,
+                "sizeH": 92
+              },
+              {
+                "id": "templater-5",
+                "label": "Image Credits",
+                "icon": "file-plus-2",
+                "template": "06 Templates/Images/Image Credits.md",
+                "col": 16,
+                "row": 1,
+                "sizeW": 136,
+                "sizeH": 108
+              }
+            ]
+          },
+          "w": 8,
+          "h": 2,
+          "x": 0,
+          "y": 13,
+          "id": "card-mxwqkrgy-7-4180",
+          "fx": 0,
+          "fw": 0.7766830870279147,
+          "fy": 800,
+          "fh": 180,
+          "tileSize": 130,
+          "tileAutoFlow": true
+        },
+        {
+          "kind": "recent",
+          "title": "Recent",
+          "count": 8,
+          "w": 4,
+          "h": 4,
+          "x": 0,
+          "y": 15,
+          "id": "card-mxwqkrgy-8-4700",
+          "fx": 0,
+          "fw": 0.32676518883415434,
+          "fy": 996,
+          "fh": 416
+        },
+        {
+          "kind": "favorites",
+          "title": "Favorites",
+          "fileView": "list",
+          "w": 4,
+          "h": 4,
+          "x": 4,
+          "y": 15,
+          "id": "card-mxwqkrgy-9-608",
+          "fx": 0.3366174055829228,
+          "fw": 0.32676518883415434,
+          "fy": 996,
+          "fh": 416
+        },
+        {
+          "kind": "heatmap",
+          "title": "Activity",
+          "heatmap": {
+            "advanced": true,
+            "rules": []
+          },
+          "w": 8,
+          "h": 3,
+          "x": 0,
+          "y": 19,
+          "id": "card-mxwqkrgy-11-9172",
+          "fx": 0,
+          "fw": 1,
+          "fy": 1428,
+          "fh": 297
+        },
+        {
+          "kind": "pet",
+          "title": "Pet",
+          "pet": {
+            "lastPlayedAt": 1797825267382
+          },
+          "w": 4,
+          "h": 3,
+          "x": 8,
+          "y": 15,
+          "id": "card-mxwqkrgy-14-1397",
+          "fx": 0.6732348111658456,
+          "fw": 0.32676518883415434,
+          "fy": 996,
+          "fh": 416
+        },
+        {
+          "id": "card-mxws72hu-9536",
+          "x": 0,
+          "y": 12,
+          "kind": "embed",
+          "title": "Base",
+          "target": "Nigga.base",
+          "w": 6,
+          "h": 4,
+          "fx": 0,
+          "fy": 1741,
+          "fw": 1,
+          "fh": 416
+        }
+      ],
+      "fitToPage": false,
+      "header": {
+        "showTitle": true,
+        "titleIcon": "",
+        "themeColorTarget": "none",
+        "title": "Time-Garden-Vault",
+        "align": "center",
+        "titleScale": 1,
+        "logoScale": 1
+      },
+      "showSearch": true,
+      "cardOpacity": 0.5,
+      "cardBlur": 7,
+      "cardRadius": 14,
+      "cardBorderWidth": 1,
+      "density": "compact",
+      "background": {
+        "kind": "video",
+        "value": "universe-galaxy.mp4",
+        "opacity": 0.35,
+        "blur": 2
+      },
+      "fullWidth": true,
+      "stackOnNarrow": false,
+      "arrangeButtonVisibility": "hover",
+      "dashboardSwitcherVisibility": "hover",
+      "cardDesign": "classic",
+      "backgroundSkyDesign": "expressive",
+      "sourceId": "hd-p3sin55etbjp9oli",
+      "gridColumns": 12,
+      "rowHeight": 92,
+      "maxWidth": 1600,
+      "searchPlaceholder": "Search or command",
+      "showNewNoteButton": true,
+      "newNoteButtonMode": "newNote",
+      "newNoteButtonLabel": "",
+      "hiddenFilters": [],
+      "strictFilters": false,
+      "narrowWidth": 700,
+      "backgroundLayout": "full",
+      "bannerHeight": 220,
+      "bannerFade": true,
+      "bannerFullWidth": false,
+      "backgroundSkyAnimate": true
+    }
+  }
+}
