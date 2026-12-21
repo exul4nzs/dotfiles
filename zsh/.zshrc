@@ -12,11 +12,11 @@ source ~/.local/share/zinit/zinit.git/zinit.zsh
 autoload -Uz _zinit
 (( ${+_comps})) &&_comps[zinit]=_zinit
 
-zvm_config() {
-  ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
-  ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-  ZVM_OPPEND_MODE_CURSOR=$ZVM_CURSOR_UNDERLINE
-}
+# zvm_config() {
+#   ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
+#   ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+#   ZVM_OPPEND_MODE_CURSOR=$ZVM_CURSOR_UNDERLINE
+# }
 
 zinit ice depth=1
 zinit light jeffreytse/zsh-vi-mode
@@ -85,8 +85,7 @@ alias lg=lazygit
 # alias b=cat
 alias e=eza
 alias ee=eza -all
-# alias vim=nvim
-alias vi=vim
+alias v=nvim
 alias viewhtml="xdg-open index.html"
 alias et="eza --tree --level=2 --long --icons --git"
 alias etr="eza --tree --level=2  --icons --git"
@@ -275,7 +274,7 @@ zvm_after_init() {
     bindkey -M viins '^R' fzf-history-widget
     bindkey -M viins '^[[127;5u' backward-kill-word
     bindkey -M viins '^H' backward-kill-word
-    bindkey -M viins '^W' backward-kill-word
+    bindkey -M viins '^[^?' backward-kill-word
     source <(fzf --zsh)
 
     bindkey '^ ' autosuggest-accept
@@ -354,3 +353,9 @@ zinit light-mode for \
 . "$HOME/.cargo/env"
 if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh; fi
 export PATH="/nix/var/nix/profiles/default/bin:$HOME/.nix-profile/bin:$PATH"
+alias gram="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json gram"
+
+export EDITOR=nvim
+export VISUAL=nvim
+export SUDO_EDITOR=nvim
+alias suvi='sudoedit' 
