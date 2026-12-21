@@ -231,6 +231,7 @@ numlock_toggle = true
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false}
 "Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+C" = "spawn noctalia msg screenshot-region"
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
@@ -260,6 +261,8 @@ numlock_toggle = true
 "Mod+H" = "window-focus-left"
 "Mod+J" = "workspace-next"
 "Mod+K" = "workspace-previous"
+"Mod+Alt+J" = "window-focus-down"
+"Mod+Alt+K" = "window-focus-up"
 "Mod+Shift+J" = "window-move-to-workspace-next"
 "Mod+Shift+K" = "window-move-to-workspace-previous"
 # "Mod+J" = "window-focus-down"
@@ -291,10 +294,12 @@ numlock_toggle = true
 "Mod+Equal" = "window-modify-primary-extent +0.02"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
+# "Mod+Comma" = "window-consume-left"
+# "Mod+Period" = "window-consume-right"
 "Mod+Ctrl+Comma" = "window-consume-from-left"
 "Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+Comma" = "window-consume-or-expel-left"
+"Mod+Period" = "window-consume-or-expel-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
 "Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
@@ -302,6 +307,8 @@ numlock_toggle = true
 "Mod+Shift+W" = "spawn noctalia msg panel-toggle wallpaper"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+L" = "column-focus-tab-next"
+"Mod+Alt+H" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
 # Magnify the output under the pointer, following it.
@@ -638,3 +645,6 @@ action = "overview-open"
 # [[layer_rule]]
 # match.namespace = "^noctalia-notification$"
 # block_capture = true
+
+[output.eDP-1]
+transform = "normal"
