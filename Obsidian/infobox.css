@@ -1,0 +1,23 @@
+.callout[data-callout="info"] .callout-content {
+  padding-inline: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.callout[data-callout="info"] .callout-content p,
+.callout[data-callout="info"] .image-embed {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+.callout[data-callout="info"] img {
+  width: 180px !important;
+  /* Shrinks it so you can clearly see it centered */
+  height: auto !important;
+  margin: 0 auto !important;
+  /* border: 2px solid red !important; */
+  /* Delete this line once you verify it works! */
+}
