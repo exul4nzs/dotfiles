@@ -253,6 +253,9 @@ numlock_toggle = true
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
+#Kando shortcut
+"Ctrl+Space" = { action = "spawn kando --menu \"Example Menu\"", repeat = false }
+
 # Focus and movement
 "Mod+Left" = "window-focus-left"
 "Mod+Down" = "window-focus-down"
@@ -431,6 +434,20 @@ blur = true
 # [[window_rule]]
 # match.app_id = "^org[.]gnome[.]Nautilus$"
 # blur_client_requests = false
+
+[[window_rule]]
+match.title = "^Kando Menu$"
+default_floating = true
+default_pinned = true
+default_focused = true
+default_floating_size = { width = 1.0, height = 1.0 }
+default_position = { x = 0, y = 0, anchor = "top_left" }
+border_width = 0
+outer_border_width = 0
+corner_radius = 0
+shadow = false
+blur = false
+border_effect = "off"
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
