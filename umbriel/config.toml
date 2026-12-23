@@ -254,7 +254,7 @@ numlock_toggle = true
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 #Kando shortcut
-"Ctrl+Space" = { action = "spawn kando --menu \"Example Menu\"", repeat = false }
+"Mod+MouseForward" = { action = "spawn kando --menu \"Main Menu\"", repeat = false }
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
