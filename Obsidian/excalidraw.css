@@ -8,11 +8,14 @@
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none !important; /* Lets clicks & drawing pass right through */
-  z-index: 5 !important; /* Above the canvas, below modals/menus */
-  mix-blend-mode: screen; /* Makes black transparent so only bright stars show */
+  pointer-events: none !important;
+  /* Lets clicks & drawing pass right through */
+  z-index: 5 !important;
+  /* Above the canvas, below modals/menus */
+  mix-blend-mode: screen;
+  /* Makes black transparent so only bright stars show */
   background-color: #000000;
-  background-image: 
+  background-image:
     radial-gradient(2px 2px at 40px 60px, #ffffff, transparent),
     radial-gradient(1.5px 1.5px at 150px 220px, #a5b4fc, transparent),
     radial-gradient(2.5px 2.5px at 310px 90px, #fef08a, transparent),
@@ -27,7 +30,13 @@
   0% {
     background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
   }
+
   100% {
     background-position: 450px 900px, -350px 700px, 550px 550px, -300px 600px, 250px 500px, -400px 400px;
   }
+}
+
+/* Hide Obsidian's bottom-right status bar only when an Excalidraw tab is active */
+.horizontal-main-container:has(.workspace-leaf.mod-active > [data-type="excalidraw"])+.status-bar {
+  display: none !important;
 }
