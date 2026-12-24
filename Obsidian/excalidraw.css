@@ -1,0 +1,36 @@
+/* 1. Force a deep space canvas background */
+.excalidraw {
+  --color-surface-canvas: #070812 !important;
+  position: relative !important;
+}
+
+/* 2. Float animated stars on top using screen blend mode (black becomes invisible) */
+.excalidraw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+  /* Lets you click & draw right through the stars */
+  z-index: 2 !important;
+  mix-blend-mode: screen;
+  background-color: #000000;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 150px 220px, #a5b4fc, transparent),
+    radial-gradient(2.5px 2.5px at 310px 90px, #fef08a, transparent),
+    radial-gradient(1.5px 1.5px at 420px 340px, #ffffff, transparent),
+    radial-gradient(1px 1px at 90px 180px, #e0e7ff, transparent),
+    radial-gradient(2px 2px at 260px 290px, #bae6fd, transparent);
+  background-size: 450px 450px, 350px 350px, 550px 550px, 300px 300px, 250px 250px, 400px 400px;
+  animation: cosmicDrift 80s linear infinite;
+}
+
+@keyframes cosmicDrift {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  100% {
+    background-position: 450px 900px, -350px 700px, 550px 550px, -300px 600px, 250px 500px, -400px 400px;
+  }
+}
