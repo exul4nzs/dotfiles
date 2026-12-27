@@ -5,6 +5,7 @@
       self.nixosModules.cli
       self.nixosModules.umbriel
       self.nixosModules.greeter
+      self.nixosModules.applications
     ];
 
     # Nix & Flakes
@@ -48,9 +49,10 @@
       isNormalUser = true;
       description = "Bartley Josh";
       extraGroups = [ "networkmanager" "wheel" "video" ];
-      shell = pkgs.zsh;
     };
 
+    users.defaultUserShell = pkgs.zsh;
+    
     system.stateVersion = "26.11";
   };
 }
