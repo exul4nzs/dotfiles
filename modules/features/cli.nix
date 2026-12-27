@@ -30,7 +30,15 @@
 
     programs.git.enable = true;
     programs.nix-ld.enable = true;
-    programs.zsh.enable = true;
+
+    programs.zsh = {
+	    enable = true;
+	    enableCompletion = true;
+	    autosuggestions.enable = true;
+	    syntaxHighlighting.enable = true;
+  };
+
+    programs.direnv.enable = true;
   };
 }
 
