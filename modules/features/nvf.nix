@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.nvf = {
+  flake.nixosModules.nvf = {pkgs, ...}: {
     imports = [inputs.nvf.nixosModules.default];
 
     programs.nvf = {
@@ -60,7 +60,6 @@
 
         utility = {
           surround.enable = true;
-          tmux-navigator.enable = true;
           motion.flash-nvim = {
             enable = true;
             setupOpts.modes.char.jump_labels = true;
@@ -138,6 +137,20 @@
             };
           };
         };
+
+        extraPlugins = {
+          vim-tmux-navigator = {
+            package = pkgs.vimPlugins.vim-tmux-navigator;
+          };
+        };
+
+        luaConfigRC.tmuxNavigator = ''
+          vim.g.tmux_navigator_no_mappings = 1
+          vim.keymap.set({ "n", "t" }, "<C-h>", "<cmd>TmuxNavigateLeft<cr>", { silent = true })
+          vim.keymap.set({ "n", "t" }, "<C-j>", "<cmd>TmuxNavigateDown<cr>", { silent = true })
+          vim.keymap.set({ "n", "t" }, "<C-k>", "<cmd>TmuxNavigateUp<cr>", { silent = true })
+          vim.keymap.set({ "n", "t" }, "<C-l>", "<cmd>TmuxNavigateRight<cr>", { silent = true })
+        '';
 
         # Ensure floating popups & which-key stay completely transparent
         luaConfigRC.transparentFloats = ''
