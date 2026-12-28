@@ -8,6 +8,8 @@
       curl
       unzip
       zip
+      jujutsu
+      lazygit
 
       # Modern CLI replacements
       ripgrep
