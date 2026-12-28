@@ -25,6 +25,7 @@
       rustup
       kubectl
       zsh-completions
+      sesh
 
       # System & hardware inspection
       btop
