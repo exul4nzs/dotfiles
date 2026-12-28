@@ -67,6 +67,8 @@
       options = "--delete-older-than 7d";
     };
 
+    boot.kernelParams = ["i8042.nokbd"];
+
     system.stateVersion = "26.11";
   };
 }
