@@ -2,6 +2,7 @@
   flake.nixosModules.cli = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       # Core & editing
+
       git
       neovim
       wget
@@ -24,12 +25,7 @@
       gh
       rustup
       kubectl
-      zsh-vi-mode
-      zsh-syntax-highlighting
       zsh-completions
-      zsh-autosuggestions
-      zsh-fzf-tab
-      zsh-powerlevel10k
 
       # System & hardware inspection
       btop
@@ -39,7 +35,7 @@
       killall
       tree
     ];
-    environment.pathsToLink = ["/share/zsh"];
+
     programs.git.enable = true;
     programs.nix-ld.enable = true;
 
@@ -54,11 +50,16 @@
         source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
       '';
 
-      # Load zsh-vi-mode and fzf-tab directly from Nix store
-      interactiveShellInit = ''
-        source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
-        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
-      '';
+      # Load plugins first, then bake your .zshrc directly into /etc/zshrc
+      interactiveShellInit =
+        ''
+          ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLINKING_BEAM
+          ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
+
+          source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+          source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
+        ''
+        + builtins.readFile ./.zshrc;
     };
 
     programs.direnv.enable = true;
