@@ -36,7 +36,7 @@
       killall
       tree
     ];
-
+    environment.pathsToLink = ["/share/zsh"];
     programs.git.enable = true;
     programs.nix-ld.enable = true;
 
