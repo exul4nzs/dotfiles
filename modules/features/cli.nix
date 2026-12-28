@@ -192,6 +192,7 @@
 
       # Custom transparent statusline pills run AFTER Catppuccin loads
       extraConfig = ''
+        set -g status-left ""
         set -g status-bg default
         set -g status-style bg=default
         set -g window-status-separator ""
