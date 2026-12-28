@@ -65,8 +65,7 @@
       escapeTime = 0;
       historyLimit = 1000000;
       keyMode = "vi";
-      mouse = true;
-      focusEvents = true;
+      enableMouse = true;
       terminal = "tmux-256color";
 
       plugins = with pkgs.tmuxPlugins; [
@@ -85,6 +84,7 @@
 
       # Set prefix, bindings, and @plugin options BEFORE plugins load
       extraConfigBeforePlugins = ''
+        set -g focus-events on
         set -ag terminal-overrides ",xterm-256color:RGB,xterm-kitty:RGB,xterm-ghostty:RGB,*:Tc"
 
         # Prefix: Alt+F
