@@ -24,7 +24,7 @@ files = ["noctalia-shaders.toml", "noctalia.toml"]
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia"]
+autostart       = ["noctalia"]
 show_cheatsheet = false
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -86,20 +86,20 @@ show_cheatsheet = false
 
 [appearance]
 prefer_no_csd = true
-border_width = 2
+border_width  = 2
 corner_radius = 10
-drag_opacity = 0.75
+drag_opacity  = 0.75
 
 [appearance.blur]
-enabled = true
+enabled         = true
 client_requests = true
-optimized = true
-passes = 2
-radius = 5
-noise = 0.02
-brightness = 0.9
-contrast = 0.9
-saturation = 1.1
+optimized       = true
+passes          = 2
+radius          = 5
+noise           = 0.02
+brightness      = 0.9
+contrast        = 0.9
+saturation      = 1.1
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
@@ -228,96 +228,97 @@ numlock_toggle = true
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+E" = { action = "spawn luciole", repeat = false}
-"Mod" = "spawn noctalia msg panel-toggle launcher"
-"Mod+C" = "spawn noctalia msg screenshot-region"
-"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Escape" = "session-quit"
+"Mod+Return"       = { action = "spawn kitty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+E"            = { action = "spawn luciole", repeat = false }
+"Mod"              = "spawn noctalia msg panel-toggle launcher"
+"Mod+C"            = "spawn noctalia msg screenshot-region"
+"Mod+V"            = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Q"            = { action = "window-close", repeat = false }
+"Mod+Escape"       = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+S" = "spawn noctalia msg panel-toggle control-center"
-"Alt+Tab" = "spawn noctalia msg window-switcher hold"
-"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
-"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
-"Mod+Ctrl+A" = "spawn noctalia msg annotate"
+"Mod+S"            = "spawn noctalia msg panel-toggle control-center"
+"Alt+Tab"          = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab"    = "spawn noctalia msg window-switcher hold reverse"
+"Mod+Shift+A"      = "spawn noctalia msg screenshot-annotate"
+"Mod+Ctrl+A"       = "spawn noctalia msg annotate"
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 #Kando shortcut
 "Mod+MouseForward" = { action = "spawn kando --menu \"Main Menu\"", repeat = false }
 
 # Focus and movement
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "workspace-next"
-"Mod+K" = "workspace-previous"
-"Mod+Alt+J" = "window-focus-down"
-"Mod+Alt+K" = "window-focus-up"
+"Mod+Left"    = "window-focus-left"
+"Mod+Down"    = "window-focus-down"
+"Mod+Up"      = "window-focus-up"
+"Mod+Right"   = "window-focus-right"
+"Mod+H"       = "window-focus-left"
+"Mod+J"       = "workspace-next"
+"Mod+K"       = "workspace-previous"
+"Mod+Alt+J"   = "window-focus-down"
+"Mod+Alt+K"   = "window-focus-up"
 "Mod+Shift+J" = "window-move-to-workspace-next"
 "Mod+Shift+K" = "window-move-to-workspace-previous"
 # "Mod+J" = "window-focus-down"
 # "Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+Up" = "window-move-up"
+"Mod+L"           = "window-focus-right"
+"Mod+F1"          = "window-focus-next"
+"Mod+Shift+Left"  = "column-move-left"
+"Mod+Shift+Down"  = "window-move-down"
+"Mod+Shift+Up"    = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
 
 
 "Mod+Shift+H" = "column-move-left"
-"Mod+Ctrl+J" = "window-move-down"
-"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+J"  = "window-move-down"
+"Mod+Ctrl+K"  = "window-move-up"
 "Mod+Shift+L" = "column-move-right"
 
 # Window state and layout
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+F" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent -0.02"
-"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+T"          = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T"    = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P"          = { action = "window-toggle-pinned", repeat = false }
+"Mod+M"          = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+F"     = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+F"          = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+F"      = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R"          = "window-cycle-primary-extent"
+"Mod+Shift+R"    = "window-cycle-primary-extent-back"
+"Mod+Minus"      = "window-modify-primary-extent -0.02"
+"Mod+Equal"      = "window-modify-primary-extent +0.02"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
 # "Mod+Comma" = "window-consume-left"
 # "Mod+Period" = "window-consume-right"
-"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Comma"  = "window-consume-from-left"
 "Mod+Ctrl+Period" = "window-consume-from-right"
-"Mod+Comma" = "window-consume-or-expel-left"
-"Mod+Period" = "window-consume-or-expel-right"
+"Mod+Comma"       = "window-consume-or-expel-left"
+"Mod+Period"      = "window-consume-or-expel-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+W" = "spawn noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"
-"Mod+Shift+W" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+Ctrl+W"    = { action = "column-toggle-tabbed", repeat = false }
+"Mod+W"         = "spawn noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"
+"Mod+Shift+W"   = "spawn noctalia msg panel-toggle wallpaper"
 "Mod+Alt+Right" = "column-focus-tab-next"
-"Mod+Alt+Left" = "column-focus-tab-previous"
-"Mod+Alt+L" = "column-focus-tab-next"
-"Mod+Alt+H" = "column-focus-tab-previous"
-"Mod+WheelUp" = "window-focus-left"
+"Mod+Alt+Left"  = "column-focus-tab-previous"
+"Mod+Alt+L"     = "column-focus-tab-next"
+"Mod+Alt+H"     = "column-focus-tab-previous"
+"Mod+WheelUp"   = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
 # Magnify the output under the pointer, following it.
-"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelUp"   = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
-"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+O"              = { action = "overview-toggle", repeat = false }
 # Optional live window overview, independent of the workspace overview.
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
@@ -336,15 +337,15 @@ numlock_toggle = true
 # "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
 # Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
 # "Mod+Ctrl+3" = "workspace-swap --index 3"
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
+"Mod+1"       = "workspace-switch --index 1"
+"Mod+2"       = "workspace-switch --index 2"
+"Mod+3"       = "workspace-switch --index 3"
+"Mod+4"       = "workspace-switch --index 4"
+"Mod+5"       = "workspace-switch --index 5"
+"Mod+6"       = "workspace-switch --index 6"
+"Mod+7"       = "workspace-switch --index 7"
+"Mod+8"       = "workspace-switch --index 8"
+"Mod+9"       = "workspace-switch --index 9"
 "Mod+Shift+1" = "window-move-to-workspace --index 1"
 "Mod+Shift+2" = "window-move-to-workspace --index 2"
 "Mod+Shift+3" = "window-move-to-workspace --index 3"
@@ -356,9 +357,9 @@ numlock_toggle = true
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Space"       = "scratchpad-toggle"
+"Mod+Ctrl+Space"  = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab"         = "scratchpad-focus-next"
 
 # ==============================================================================
 # Layout
@@ -436,18 +437,18 @@ blur = true
 # blur_client_requests = false
 
 [[window_rule]]
-match.title = "^Kando Menu$"
-default_floating = true
-default_pinned = true
-default_focused = true
+match.title           = "^Kando Menu$"
+default_floating      = true
+default_pinned        = true
+default_focused       = true
 default_floating_size = { width = 1.0, height = 1.0 }
-default_position = { x = 0, y = 0, anchor = "top_left" }
-border_width = 0
-outer_border_width = 0
-corner_radius = 0
-shadow = false
-blur = false
-border_effect = "off"
+default_position      = { x = 0, y = 0, anchor = "top_left" }
+border_width          = 0
+outer_border_width    = 0
+corner_radius         = 0
+shadow                = false
+blur                  = false
+border_effect         = "off"
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -455,17 +456,17 @@ match.app_id = "^dev.noctalia.Noctalia$"
 # default_floating_size_px = { width = 1020, height = 900 }
 
 [[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielSharePicker$"
-default_floating = true
+match.app_id             = "^dev.noctalia.UmbrielSharePicker$"
+default_floating         = true
 default_floating_size_px = { width = 800, height = 600 }
 
 [[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielShortcuts$"
-default_floating = true
+match.app_id             = "^dev.noctalia.UmbrielShortcuts$"
+default_floating         = true
 default_floating_size_px = { width = 940, height = 640 }
 
 [[window_rule]]
-match.title = "^(Picture-in-Picture|Picture in picture)$"
+match.title      = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
@@ -474,15 +475,15 @@ default_position = { x = 20, y = 20, anchor = "bottom_right" }
 # focus_on_activate = false
 
 [[window_rule]]
-match.app_id = '^org\.gnome\.Nautilus$'
-blur = true
+match.app_id         = '^org\.gnome\.Nautilus$'
+blur                 = true
 blur_client_requests = false
 
 [[window_rule]]
-match.title = "^notificationtoasts_.+_desktop"
+match.title      = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
-default_focused = false
-default_pinned = true
+default_focused  = false
+default_pinned   = true
 
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
@@ -583,17 +584,17 @@ default_pinned = true
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/
 [[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
-blur = true
+match.namespace   = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur              = true
 blur_ignore_alpha = 0.4
-blur_popups = true
+blur_popups       = true
 
 # Panels, the dock, notifications and OSDs open over windows, so they blur the
 # live content behind them. The bar and desktop widgets sit on the wallpaper and
 # keep the cached wallpaper blur.
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
-blur_optimized = false
+blur_optimized  = false
 
 # ==============================================================================
 # Overview
@@ -616,9 +617,9 @@ blur_optimized = false
 # workspace_strip = true # Live workspace miniatures: click to switch, drop a card to move it.
 #
 [hot_corners.top_left]
-enabled = true
+enabled  = true
 delay_ms = 500
-action = "overview-open"
+action   = "overview-open"
 
 # Window-rule opacity and blur fade on focus changes by default. Disable this
 # independently of border fades, or choose its own duration and curve.
