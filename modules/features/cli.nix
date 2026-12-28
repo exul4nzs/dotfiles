@@ -19,6 +19,9 @@
       jq
       yq-go
       gh
+      rustup
+      zinit
+      kubectl
 
       # System & hardware inspection
       btop

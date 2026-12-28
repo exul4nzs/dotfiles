@@ -1,6 +1,6 @@
-{ inputs, ... }: {
+{inputs, ...}: {
   flake.nixosModules.nvf = {
-    imports = [ inputs.nvf.nixosModules.default ];
+    imports = [inputs.nvf.nixosModules.default];
 
     programs.nvf = {
       enable = true;
@@ -10,16 +10,22 @@
 
         theme = {
           enable = true;
-          name = "catppuccin";
-          style = "mocha";
-	
+          default = "catppuccin";
+          themes.catppuccin = {
+            enable = true;
+            setupOpts = {
+              flavour = "mocha";
+              transparent_background = true;
+            };
+          };
         };
-	options = {
-	  tabstop = 4;
-	  softtabstop = 4;
-	  shiftwidth = 4;
-	  expandtab = true;
-	};
+
+        options = {
+          tabstop = 4;
+          softtabstop = 4;
+          shiftwidth = 4;
+          expandtab = true;
+        };
 
         statusline.lualine.enable = true;
         filetree.neo-tree.enable = true;
@@ -59,9 +65,9 @@
 
           # Systems & Low-Level
           assembly.enable = true; # asm-lsp + Treesitter
-          zig.enable = true;      # zls + Treesitter + LLDB DAP
-          odin.enable = true;     # ols + Treesitter
-          clang.enable = true;    # C / C++
+          zig.enable = true; # zls + Treesitter + LLDB DAP
+          odin.enable = true; # ols + Treesitter
+          clang.enable = true; # C / C++
           python.enable = true;
           lua.enable = true;
 
@@ -70,10 +76,9 @@
           css.enable = true;
           scss.enable = true;
           typescript.enable = true; # JS / TS (ts_ls + prettier/eslint)
-          tsx.enable = true;        # JSX / TSX
+          tsx.enable = true; # JSX / TSX
         };
       };
     };
   };
 }
-
