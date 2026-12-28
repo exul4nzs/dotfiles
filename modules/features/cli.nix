@@ -20,6 +20,7 @@
       zoxide
       jq
       yq-go
+      yazi
       gh
       rustup
       kubectl
