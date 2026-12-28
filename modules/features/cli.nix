@@ -87,6 +87,7 @@
         set -g mouse on
         set -g focus-events on
         set -ag terminal-overrides ",xterm-256color:RGB,xterm-kitty:RGB,xterm-ghostty:RGB,*:Tc"
+        set -g @vim_navigator_pattern '(\S+/)?g?\.?(view|l?n?vim?x?|fzf)(-wrapped)?'
 
         # Prefix: Alt+F
         unbind C-b
@@ -131,10 +132,6 @@
         bind s split-window -v -c "#{pane_current_path}"
         bind v split-window -h -c "#{pane_current_path}"
         bind '"' choose-window
-        bind -n C-h select-pane -L
-        bind -n C-j select-pane -D
-        bind -n C-k select-pane -U
-        bind -n C-l select-pane -R
         bind -r -T prefix , resize-pane -L 20
         bind -r -T prefix . resize-pane -R 20
         bind -r -T prefix - resize-pane -D 7
