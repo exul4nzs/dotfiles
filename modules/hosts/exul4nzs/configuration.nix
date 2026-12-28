@@ -69,7 +69,7 @@
 
     boot.kernelParams = [
       "i8042.nokbd"
-      "reboot=efi"
+      "reboot=pci"
     ];
 
     system.stateVersion = "26.11";
