@@ -8,26 +8,34 @@ fi
 # Set default terminal emulator
 export TERMINAL=kitty
 
-source ~/.local/share/zinit/zinit.git/zinit.zsh
-autoload -Uz _zinit
-(( ${+_comps})) &&_comps[zinit]=_zinit
+# Add zsh-completions to fpath BEFORE compinit
+fpath=(/run/current-system/sw/share/zsh/site-functions $fpath)
 
-# zvm_config() {
-#   ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
-#   ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-#   ZVM_OPPEND_MODE_CURSOR=$ZVM_CURSOR_UNDERLINE
-# }
+# Define cursor & keybind hooks BEFORE sourcing zsh-vi-mode
+ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLINKING_BEAM
+ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
 
-zinit ice depth=1
-zinit light jeffreytse/zsh-vi-mode
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-zinit light Aloxaf/fzf-tab
-zinit light romkatv/powerlevel10k
+zvm_after_init() {
+    bindkey -M vicmd '^R' redo
+    autoload -Uz surround
+    zle -N delete-surround surround
+    zle -N add-surround surround
+    zle -N change-surround surround
+    bindkey -a cs change-surround
+    bindkey -a ds delete-surround
+    bindkey -a ys add-surround
+    bindkey -M visual s add-surround
+    bindkey -M viins '^R' fzf-history-widget
+    bindkey -M viins '^[[127;5u' backward-kill-word
+    bindkey -M viins '^H' backward-kill-word
+    bindkey -M viins '^[^?' backward-kill-word
+    (( $+commands[fzf] )) && source <(fzf --zsh)
+
+    bindkey '^ ' autosuggest-accept
+}
 
 # Load zsh-completions
-autoload -U compinit && compinit
+autoload -Uz compinit && compinit
 
 # Path to your oh-my-zsh installation.
 # Reevaluate the prompt string each time it's displaying a prompt
@@ -218,7 +226,7 @@ alias rec-area='ffmpeg -f x11grab -video_size $(xrectsel) -i :0+$(xrectsel "%x %
 
 # Nix!
 export NIX_CONF_DIR=$HOME/.config/nix
-export PATH=/run/current-system/sw/bin:$PATH
+# export PATH=/run/current-system/sw/bin:$PATH
 export PATH="$HOME/.cargo/bin:$PATH"
 
 function ranger {
@@ -256,29 +264,6 @@ eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
 
 # source ~/.ghcup/env
-
-# Cursor customization
-ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BLINKING_BEAM
-ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
-
-zvm_after_init() {
-    bindkey -M vicmd '^R' redo
-    autoload -Uz surround
-    zle -N delete-surround surround
-    zle -N add-surround surround
-    zle -N change-surround surround
-    bindkey -a cs change-surround
-    bindkey -a ds delete-surround
-    bindkey -a ys add-surround
-    bindkey -M visual s add-surround
-    bindkey -M viins '^R' fzf-history-widget
-    bindkey -M viins '^[[127;5u' backward-kill-word
-    bindkey -M viins '^H' backward-kill-word
-    bindkey -M viins '^[^?' backward-kill-word
-    source <(fzf --zsh)
-
-    bindkey '^ ' autosuggest-accept
-}
 webinit() {
     # Check if project name is provided
     if [ -z "$1" ]; then
@@ -334,26 +319,10 @@ export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-export WINEPREFIX=$HOME/.wine-autocad
-
-
-
-# Load a few important annexes, without Turbo
-# (this is currently required for annexes)
-zinit light-mode for \
-    zdharma-continuum/zinit-annex-as-monitor \
-    zdharma-continuum/zinit-annex-bin-gem-node \
-    zdharma-continuum/zinit-annex-patch-dl \
-    zdharma-continuum/zinit-annex-rust
-
-### End of Zinit's installer chunk
-
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-. "$HOME/.cargo/env"
 if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh; fi
-export PATH="/nix/var/nix/profiles/default/bin:$HOME/.nix-profile/bin:$PATH"
-alias gram="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json gram"
+# export PATH="/nix/var/nix/profiles/default/bin:$HOME/.nix-profile/bin:$PATH"
 
 export EDITOR=nvim
 export VISUAL=nvim
