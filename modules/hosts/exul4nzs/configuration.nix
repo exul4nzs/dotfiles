@@ -6,6 +6,7 @@
       self.nixosModules.umbriel
       self.nixosModules.greeter
       self.nixosModules.applications
+      self.nixosModules.nvf
     ];
 
     # Nix & Flakes

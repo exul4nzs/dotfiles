@@ -1,5 +1,5 @@
-{ ... }: {
-  flake.nixosModules.cli = { pkgs, ... }: {
+{...}: {
+  flake.nixosModules.cli = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       # Core & editing
       git
@@ -18,6 +18,7 @@
       zoxide
       jq
       yq-go
+      gh
 
       # System & hardware inspection
       btop
@@ -32,13 +33,12 @@
     programs.nix-ld.enable = true;
 
     programs.zsh = {
-	    enable = true;
-	    enableCompletion = true;
-	    autosuggestions.enable = true;
-	    syntaxHighlighting.enable = true;
-  };
+      enable = true;
+      enableCompletion = true;
+      autosuggestions.enable = true;
+      syntaxHighlighting.enable = true;
+    };
 
     programs.direnv.enable = true;
   };
 }
-
