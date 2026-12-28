@@ -121,6 +121,19 @@
           };
         };
 
+        extraPlugins = {
+          vim-tmux-navigator = {
+            package = pkgs.vimPlugins.vim-tmux-navigator;
+          };
+        };
+
+        keymaps = [
+          { key = "<C-h>"; mode = "n"; silent = true; action = "<cmd>TmuxNavigateLeft<cr>"; desc = "Navigate Left (Vim/Tmux)"; }
+          { key = "<C-j>"; mode = "n"; silent = true; action = "<cmd>TmuxNavigateDown<cr>"; desc = "Navigate Down (Vim/Tmux)"; }
+          { key = "<C-k>"; mode = "n"; silent = true; action = "<cmd>TmuxNavigateUp<cr>"; desc = "Navigate Up (Vim/Tmux)"; }
+          { key = "<C-l>"; mode = "n"; silent = true; action = "<cmd>TmuxNavigateRight<cr>"; desc = "Navigate Right (Vim/Tmux)"; }
+        ];
+
         # Ensure floating popups & which-key stay completely transparent
         luaConfigRC.transparentFloats = ''
           vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
