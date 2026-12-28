@@ -20,8 +20,13 @@
       yq-go
       gh
       rustup
-      zinit
       kubectl
+      zsh-vi-mode
+      zsh-syntax-highlighting
+      zsh-completions
+      zsh-autosuggestions
+      zsh-fzf-tab
+      zsh-powerlevel10k
 
       # System & hardware inspection
       btop
