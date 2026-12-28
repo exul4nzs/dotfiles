@@ -60,9 +60,9 @@
 
         utility = {
           surround.enable = true;
+          tmux-navigator.enable = true;
           motion.flash-nvim = {
             enable = true;
-            # Optional: show jump labels on regular f/t/F/T motions too
             setupOpts.modes.char.jump_labels = true;
           };
         };
