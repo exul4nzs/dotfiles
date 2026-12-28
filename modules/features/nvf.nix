@@ -31,10 +31,31 @@
           expandtab = true;
         };
 
+        autopairs.nvim-autopairs = {
+          enable = true;
+          setupOpts = {
+            check_ts = true; # uses Treesitter so it won't double-pair inside strings/comments
+          };
+        };
+
         statusline.lualine.enable = true;
         filetree.neo-tree.enable = true;
         telescope.enable = true;
-        autocomplete.blink-cmp.enable = true;
+        autocomplete.blink-cmp = {
+          enable = true;
+          setupOpts = {
+            keymap = {
+              preset = "super-tab";
+            };
+            cmdline = {
+              keymap = {
+                preset = "inherit";
+              };
+              completion.menu.auto_show = true;
+            };
+          };
+        };
+
         git.gitsigns.enable = true;
         ui.noice = {
           enable = true;
