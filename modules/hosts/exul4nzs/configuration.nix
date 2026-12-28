@@ -1,5 +1,9 @@
-{ self, ... }: {
-  flake.nixosModules.exul4nzsConfiguration = { config, pkgs, ... }: {
+{self, ...}: {
+  flake.nixosModules.exul4nzsConfiguration = {
+    config,
+    pkgs,
+    ...
+  }: {
     imports = [
       self.nixosModules.exul4nzsHardware
       self.nixosModules.cli
@@ -11,7 +15,7 @@
 
     # Nix & Flakes
     nix.settings = {
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = ["nix-command" "flakes"];
       auto-optimise-store = true;
     };
     nixpkgs.config.allowUnfree = true;
@@ -45,16 +49,18 @@
       variant = "";
     };
 
+    services.gvfs.enable = true;
+    services.udisks2.enable = true;
+
     # User Account
     users.users.exul4nzs = {
       isNormalUser = true;
       description = "Bartley Josh";
-      extraGroups = [ "networkmanager" "wheel" "video" ];
+      extraGroups = ["networkmanager" "wheel" "video"];
     };
 
     users.defaultUserShell = pkgs.zsh;
-    
+
     system.stateVersion = "26.11";
   };
 }
-
