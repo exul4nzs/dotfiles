@@ -1,0 +1,14 @@
+{
+  "wikidian@@custom-accent": true,
+  "wikidian@@properties-style": "properties-infobox",
+  "wikidian@@hide-properties": false,
+  "wikidian@@hide-callout-icons": false,
+  "wikidian@@info-normal": false,
+  "wikidian@@img-max-width": 61,
+  "wikidian@@special-h6": true,
+  "wikidian@@hide-callout-title": false,
+  "wikidian@@ribbon-style": "ribbon-hover",
+  "wikidian@@image-width": "var(--img-width-custom)",
+  "wikidian@@image-placement": "no-float",
+  "vim-motions@@vim-motions-picker-truncate": true
+}
