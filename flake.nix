@@ -30,6 +30,10 @@
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    skwd-wall = {
+      url = "github:liixini/skwd-wall/nix";
+    };
   };
 
   outputs = inputs:

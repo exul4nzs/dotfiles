@@ -11,6 +11,7 @@
       self.nixosModules.greeter
       self.nixosModules.applications
       self.nixosModules.nvf
+      self.nixosModules.skwd-wall
     ];
 
     # Nix & Flakes
