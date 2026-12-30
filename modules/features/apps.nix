@@ -17,6 +17,8 @@
       obsidian
       zenClean
       solidcraft
+      vscode
+      docker
     ];
   };
 }
