@@ -1,0 +1,97 @@
+{
+  "$schema": "https://github.com",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/nixos-grad.png",
+    "width": 28,
+    "height": 14,
+    "padding": {
+      "top": 0,
+      "left": 1,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "   ",
+    "color": {
+      "keys": "#cba6f7",
+      "title": "#a6adc8",
+      "separator": "#6c7086"
+    },
+    "percent": {
+      "type": 9,
+      "color": {
+        "green": "#a6e3a1",
+        "yellow": "#f9e2af",
+        "red": "#f38ba8"
+      }
+    }
+  },
+  "modules": [
+    "title",
+    {
+      "type": "separator",
+      "string": "─",
+      "length": 32
+    },
+    {
+      "type": "os",
+      "key": "",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "kernel",
+      "key": "",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": ""
+    },
+    {
+      "type": "packages",
+      "key": ""
+    },
+    {
+      "type": "shell",
+      "key": ""
+    },
+    {
+      "type": "wm",
+      "key": ""
+    },
+    {
+      "type": "terminal",
+      "key": ""
+    },
+    {
+      "type": "cpu",
+      "key": "",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "",
+      "format": "{used} / {total} ({percentage})"
+    },
+    {
+      "type": "disk",
+      "key": "",
+      "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}"
+    },
+    {
+      "type": "separator",
+      "string": "─",
+      "length": 32
+    },
+    {
+      "type": "colors",
+      "symbol": "circle"
+    }
+  ]
+}
