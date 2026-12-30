@@ -20,9 +20,40 @@
     };
     nixpkgs.config.allowUnfree = true;
 
+    # Graphics Settings
+    hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        intel-vaapi-driver
+        libvdpau-va-gl
+      ];
+    };
+    services.xserver.videoDrivers = ["nvidia"];
+    hardware.nvidia = {
+      # Maxwell (GeForce 840M) requires legacy_580 and proprietary kernel modules [1.2.1, 1.2.2, 1.2.3]
+      branch = "legacy_580"; # Use `package = config.boot.kernelPackages.nvidiaPackages.legacy_580;` if on pre-26.05 [1.2.1, 1.2.3]
+      open = false; # Open kernel modules only support Turing (GTX 16xx/RTX 20xx) and newer [1.2.3, 1.3.1]
+      modesetting.enable = true; # Required for Wayland compositors [1.2.1]
+      powerManagement.enable = true; # Fixes sleep/resume and saves battery on Optimus laptops [1.3.4]
+      nvidiaSettings = true;
+
+      # Optimus PRIME Offload: Intel renders the desktop; NVIDIA wakes up only when requested [1.3.1]
+      prime = {
+        offload = {
+          enable = true;
+          enableOffloadCmd = true; # Provides the `nvidia-offload` wrapper command
+        };
+        intelBusId = "PCI:0:2:0"; # Matches 00:02.0 from your lspci output
+        nvidiaBusId = "PCI:4:0:0"; # Matches 04:00.0 from your lspci output
+      };
+    };
+
     # Bootloader
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
+    boot.kernelPackages = pkgs.linuxPackages;
 
     # Networking
     networking.hostName = "exul4nzs";
