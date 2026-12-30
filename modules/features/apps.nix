@@ -16,6 +16,7 @@
       octaveFull
       obsidian
       zenClean
+      solidcraft
     ];
   };
 }
