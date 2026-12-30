@@ -1,0 +1,179 @@
+/* 1. Outer infobox card: strip Wikidian & MCL inner padding */
+.callout[data-callout="info"][data-callout-metadata*="float-"],
+.markdown-source-view.is-live-preview
+  .cm-callout:has(
+    .callout[data-callout="info"][data-callout-metadata*="float-"]
+  )
+  .callout {
+  padding: 0 !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  border-radius: 0px !important;
+  background-color: var(--background-primary) !important;
+  overflow: hidden !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"] .callout-title {
+  display: none !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"]
+  .callout-content {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* 2. Top Picture: override Wikidian's 80% max-width & plate borders so it fills edge-to-edge */
+.callout[data-callout="info"][data-callout-metadata*="float-"]
+  .internal-embed.image-embed,
+.callout[data-callout="info"][data-callout-metadata*="float-"] p:has(img) {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"] img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* 3. Section Header (######): override Wikidian's display:table so the dark fill spans 100% */
+.callout[data-callout="info"][data-callout-metadata*="float-"] h6 {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background-color: #1c1c1c !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  font-size: 0.95em !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border-top: 1px solid var(--background-modifier-border) !important;
+  border-bottom: 1px solid var(--background-modifier-border) !important;
+}
+
+/* 4. Key-Value Rows: clean two-column table rows */
+.callout[data-callout="info"][data-callout-metadata*="float-"] ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"] li {
+  display: grid !important;
+  grid-template-columns: 42% 58% !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--background-modifier-border) !important;
+  font-size: 0.9em !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"] li:last-child {
+  border-bottom: none !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"] li::before,
+.callout[data-callout="info"][data-callout-metadata*="float-"] .list-bullet {
+  display: none !important;
+}
+
+/* Center topic links under ###### Topics without affecting 2-column key-value rows */
+.callout[data-callout="info"][data-callout-metadata*="float-"]
+  li:not(:has(strong)) {
+  display: block !important;
+  text-align: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+}
+
+.callout[data-callout="info"][data-callout-metadata*="float-"]
+  li:not(:has(strong))
+  .internal-link,
+.callout[data-callout="info"][data-callout-metadata*="float-"]
+  li:not(:has(strong))
+  a {
+  display: inline-block !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+
+/* Override Wikidian's green callout padding & margin on References & Connections */
+.callout[data-callout="abstract"],
+.markdown-source-view.is-live-preview
+  .cm-callout:has(.callout[data-callout="abstract"])
+  .callout {
+  --callout-radius: 0px !important;
+  /* --callout-color: 120, 120, 120 !important; */
+  border-radius: 0px !important;
+  padding: 0 !important;
+  margin: 1rem 0 !important;
+  border: 1px solid #4c3575 !important;
+  background-color: #191524 !important;
+  /* border: 1px solid var(--background-modifier-border) !important; */
+  /* background-color: var(--background-primary) !important; */
+  overflow: hidden !important;
+}
+
+.callout[data-callout="abstract"] .callout-title {
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  background-color: #3b2463 !important;
+  color: #ffffff !important;
+  justify-content: center !important;
+}
+
+.callout[data-callout="abstract"] .callout-icon {
+  display: none !important;
+}
+
+.callout[data-callout="abstract"] .callout-content {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Strip Dataview's inner wrapper margins so h6 bars touch both edges */
+.callout[data-callout="abstract"] .block-language-dataviewjs,
+.callout[data-callout="abstract"] .dataview.dataview-container {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Sub-header bars ("Linked Mentions" / "Outgoing Links") */
+.callout[data-callout="abstract"] h6 {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  background-color: #26193d !important;
+  color: #e9d8fd !important;
+  text-align: center !important;
+  font-size: 0.9em !important;
+  border-top: 1px solid #4c3575 !important;
+  border-bottom: 1px solid #4c3575 !important;
+}
+/* Centered Fandom-style links & encouraging empty-state text */
+.callout[data-callout="abstract"] p {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  line-height: 1.8 !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+}
