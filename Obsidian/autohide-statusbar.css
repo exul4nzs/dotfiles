@@ -1,0 +1,10 @@
+/* Hide the bottom status bar until you hover near the bottom-right corner */
+.status-bar {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: auto;
+}
+
+.status-bar:hover {
+  opacity: 1;
+}
