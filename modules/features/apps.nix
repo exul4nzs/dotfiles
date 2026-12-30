@@ -19,6 +19,7 @@
       solidcraft
       vscode
       docker
+      mpvpaper
     ];
   };
 }
