@@ -224,8 +224,8 @@ alias rec-audio='ffmpeg -f x11grab -s 1366x768 -i :0 -f pulse -i default -c:v li
 # SELECT AREA RECORDING (requires xrectsel)
 alias rec-area='ffmpeg -f x11grab -video_size $(xrectsel) -i :0+$(xrectsel "%x %y") -c:v libx264 -preset ultrafast ~/Videos/area_$(date +%s).mp4'
 
-# Nix!
-export NIX_CONF_DIR=$HOME/.config/nix
+# Nix! only when not on NixOS
+#export NIX_CONF_DIR=$HOME/.config/nix
 # export PATH=/run/current-system/sw/bin:$PATH
 export PATH="$HOME/.cargo/bin:$PATH"
 
