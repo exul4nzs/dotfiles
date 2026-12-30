@@ -203,7 +203,6 @@
         "noctalia": "noctalia",
         "nvf": "nvf",
         "umbriel": "umbriel",
-        "wallpaper-carousel": "wallpaper-carousel",
         "wrapper-modules": "wrapper-modules",
         "zen-browser": "zen-browser"
       }
@@ -226,22 +225,6 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "type": "github"
-      }
-    },
-    "wallpaper-carousel": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797690027,
-        "narHash": "sha256-tHgBambSD6xMu3n74SUNV44SrtO/QyM+p0XQnZQqbt4=",
-        "owner": "motor-dev",
-        "repo": "wallpaperCarousel",
-        "rev": "319ee2fb0f851a8efe35870470d5f193669a042d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "motor-dev",
-        "repo": "wallpaperCarousel",
         "type": "github"
       }
     },
