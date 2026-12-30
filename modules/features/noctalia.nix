@@ -1,8 +1,4 @@
-{
-  inputs,
-  self,
-  ...
-}: {
+{inputs, ...}: {
   perSystem = {pkgs, ...}: {
     packages.noctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
       inherit pkgs;
@@ -12,15 +8,5 @@
     };
 
     packages.luciole = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  };
-
-  flake.nixosModules.noctalia = {pkgs, ...}: {
-    environment.systemPackages = [
-      pkgs.quickshell
-    ];
-
-    systemd.user.tmpfiles.rules = [
-      "L+ %h/.local/share/noctalia/plugins/wallpaperCarousel - - - - ${inputs.wallpaper-carousel}"
-    ];
   };
 }

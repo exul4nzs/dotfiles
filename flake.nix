@@ -30,11 +30,6 @@
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    wallpaper-carousel = {
-      url = "github:motor-dev/wallpaperCarousel";
-      flake = false;
-    };
   };
 
   outputs = inputs:
