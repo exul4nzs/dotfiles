@@ -20,6 +20,7 @@
       vscode
       docker
       mpvpaper
+      yt-dlp
     ];
   };
 }
