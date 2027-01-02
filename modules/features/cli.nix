@@ -28,7 +28,7 @@
       sesh
 
       # System & hardware inspection
-      btop
+      btop-cuda
       fastfetch
       pciutils
       usbutils
